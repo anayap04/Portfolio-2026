@@ -354,8 +354,8 @@ button, a, .tag, .badge, .quest-choice {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  flex: 1;
   justify-content: center;
+  margin: -1rem 0 2rem;
 }
 
 .xp-bar {
@@ -675,6 +675,14 @@ button, a, .tag, .badge, .quest-choice {
   min-height: 44px;
   padding: 0.75rem 1rem;
   text-decoration: none;
+}
+
+/* Highlight cards are h2 for heading order; keep their original h3 look. */
+.power-card h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.17em;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .timeline-wrap {

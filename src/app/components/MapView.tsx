@@ -88,8 +88,8 @@ export function MapView({
 
         <div className="hud-stats" aria-label={t('hud.visited')}>
           <div className="xp-bar" aria-hidden="true">
-            {new Array(xpMax).fill(null).map((_, index) => (
-              <span key={index} className={index < xpCount ? 'xp-segment filled' : 'xp-segment'} />
+            {Array.from({ length: xpMax }, (_, index) => ({ id: `xp-segment-${index + 1}`, position: index })).map((segment) => (
+              <span key={segment.id} className={segment.position < xpCount ? 'xp-segment filled' : 'xp-segment'} />
             ))}
           </div>
           <div className="xp-label">
