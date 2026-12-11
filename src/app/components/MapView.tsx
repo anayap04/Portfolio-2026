@@ -7,7 +7,6 @@ import { HouseNavigation } from './HouseNavigation';
 type LocaleOption = {
   code: Locale;
   label: string;
-  short: string;
 };
 
 type MapViewProps = Readonly<{
@@ -54,18 +53,7 @@ export function MapView({
           <div className="avatar-sprite" aria-hidden="true" />
           <div>
             <div className="avatar-name">PAOLA ANAYA</div>
-            <div className="avatar-role">Product designer • front-end engineer</div>
-          </div>
-        </div>
-
-        <div className="hud-stats" aria-label={t('hud.visited')}>
-          <div className="xp-bar" aria-hidden="true">
-            {new Array(5).fill(null).map((_, index) => (
-              <span key={index} className={index < xpCount ? 'xp-segment filled' : 'xp-segment'} />
-            ))}
-          </div>
-          <div className="xp-label">
-            {t('hud.visited')} {xpCount}/{xpMax}
+            <div className="avatar-role">{t('hud.role')}</div>
           </div>
         </div>
 
@@ -81,12 +69,14 @@ export function MapView({
               <Button
                 key={option.code}
                 type="button"
-                aria-label={option.label}
+                lang={option.code}
                 aria-pressed={activeLocale === option.code}
                 variant={activeLocale === option.code ? 'primary' : 'secondary'}
                 onClick={() => changeLocale(option.code)}
               >
-                {activeLocale === option.code ? option.short : option.code.toUpperCase()}
+                {activeLocale === option.code && <span aria-hidden="true">◆ </span>}
+                {option.code.toUpperCase()}
+                <span className="sr-only"> ({option.label})</span>
               </Button>
             ))}
           </ButtonGroup>
@@ -96,20 +86,31 @@ export function MapView({
       <main id="main-content" tabIndex={-1} className="content-frame">
         <HouseNavigation activeLocale={activeLocale} flow={flow} houses={houses} visited={visited} t={t} />
 
+        <div className="hud-stats" aria-label={t('hud.visited')}>
+          <div className="xp-bar" aria-hidden="true">
+            {new Array(xpMax).fill(null).map((_, index) => (
+              <span key={index} className={index < xpCount ? 'xp-segment filled' : 'xp-segment'} />
+            ))}
+          </div>
+          <div className="xp-label">
+            {t('hud.visited')} {xpCount}/{xpMax}
+          </div>
+        </div>
+
         <div className="map-intro">
           <Text className="kicker">{worldText}</Text>
           <h1 ref={h1Ref} tabIndex={-1} className="page-title">{mapTitle}</h1>
           <p className="page-subtitle">{introText}</p>
         </div>
 
-        <section className="map-grid" aria-labelledby="player-name" aria-describedby="player-stats player-bio" tabIndex={0}>
+        <section className="map-grid" aria-labelledby="player-name" aria-describedby="player-stats player-bio">
           <Card className="player-card">
             <div className="pixel-sprite large-sprite" aria-hidden="true" />
             <Text className="player-label">{t('player.label')}</Text>
             <h2 id="player-name" className="player-name">Paola Anaya</h2>
             <p className="player-pronouns">{t('hero.pronouns')}</p>
             <dl id="player-stats" className="player-stats">
-              <div><dt>{t('player.class')}</dt><dd>UX/UI Engineer</dd></div>
+              <div><dt>{t('player.class')}</dt><dd>{t('player.classValue')}</dd></div>
               <div><dt>{t('player.base')}</dt><dd>CDMX</dd></div>
               <div><dt>{t('player.level')}</dt><dd>{t('player.levelValue')}</dd></div>
             </dl>

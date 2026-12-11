@@ -88,6 +88,9 @@ p, li, dd, dt, label {
 h1, h2, h3, h4, .quest-title, .avatar-name, .page-title, .dialogue-title, .house-name {
   font-family: 'Press Start 2P', monospace;
   letter-spacing: 0.04em;
+  /* Long words in the wide pixel font must wrap at 320px (WCAG 1.4.10). */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 h2, .house-name, .avatar-role, .kicker, .player-label, .house-hint, .quest-kicker, .quest-choice .quest-number {
@@ -156,9 +159,9 @@ button, a, .tag, .badge, .quest-choice {
   margin: 1rem auto;
   overflow-y: auto;
   scroll-padding: 1rem;
-  border: 4px solid var(--pk-border);
-  background: rgba(36, 16, 38, 0.96);
-  color: var(--pk-foreground);
+  border: 4px solid #ffd700;
+  background: #241026;
+  color: #faf3e3;
   box-shadow: var(--pk-shadow-step-lg);
   padding: 2rem;
   border-radius: 0;
@@ -173,11 +176,11 @@ button, a, .tag, .badge, .quest-choice {
   font-size: 2rem;
   display: block;
   text-align: center;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
 }
 
 .quest-title {
-  color: var(--pk-foreground);
+  color: inherit;
   text-shadow: 3px 3px 0 var(--pk-ring);
   margin: 0 0 1rem;
   text-align: center;
@@ -218,9 +221,9 @@ button, a, .tag, .badge, .quest-choice {
 }
 
 .lang-pill {
-  border: 2px solid var(--pk-border);
+  border: 2px solid #faf3e3;
   background: transparent;
-  color: var(--pk-foreground);
+  color: inherit;
   padding: 0.6rem 1rem;
   min-height: 44px;
   min-width: 44px;
@@ -231,6 +234,29 @@ button, a, .tag, .badge, .quest-choice {
 .lang-pill.selected {
   background: var(--pk-primary-strong);
   color: var(--pk-primary-foreground);
+}
+
+.motion-setting {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.motion-setting select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 2px solid #faf3e3;
+  background: #241026;
+  color: #faf3e3;
+}
+
+.quest-dialog :focus-visible,
+.quest-dialog [tabindex="-1"]:focus {
+  outline-color: #faf3e3 !important;
 }
 
 .quest-choice-grid {
@@ -325,10 +351,11 @@ button, a, .tag, .badge, .quest-choice {
 
 .hud-stats {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  flex: 1;
   justify-content: center;
+  margin: -1rem 0 2rem;
 }
 
 .xp-bar {
@@ -337,7 +364,7 @@ button, a, .tag, .badge, .quest-choice {
   padding: 0.25rem;
   border: 2px solid var(--pk-border);
   background: var(--pk-muted);
-  min-width: 220px;
+  width: min(220px, 100%);
 }
 
 .xp-segment {
@@ -372,7 +399,7 @@ button, a, .tag, .badge, .quest-choice {
 .kicker {
   font-size: 1.9rem;
   margin: 0;
-  color: var(--pk-accent);
+  color: var(--pk-foreground);
 }
 
 .page-title {
@@ -403,7 +430,7 @@ button, a, .tag, .badge, .quest-choice {
 .player-label {
   display: block;
   font-size: 1.8rem;
-  color: var(--pk-accent);
+  color: var(--pk-foreground);
   margin: 1rem 0 0.5rem;
 }
 
@@ -599,7 +626,7 @@ button, a, .tag, .badge, .quest-choice {
 
 .service-grid, .project-grid, .power-up-grid, .industry-card-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -711,7 +738,7 @@ button, a, .tag, .badge, .quest-choice {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -733,6 +760,14 @@ button, a, .tag, .badge, .quest-choice {
   .hud-actions {
     width: 100%;
     justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .hud-actions button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.625rem !important;
   }
 
   .quest-dialog {
@@ -790,8 +825,20 @@ button, a, .tag, .badge, .quest-choice {
   }
 }
 
+html[data-motion='reduce'],
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not([data-motion='full']),
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

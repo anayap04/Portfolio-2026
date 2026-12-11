@@ -38,7 +38,7 @@ export function HouseView({
           <div className="avatar-sprite" aria-hidden="true" />
           <div>
             <div className="avatar-name">PAOLA ANAYA</div>
-            <div className="avatar-role">Product designer • front-end engineer</div>
+            <div className="avatar-role">{t('hud.role')}</div>
           </div>
         </div>
         <div className="hud-actions">
@@ -74,7 +74,7 @@ export function HouseView({
                   <h2>{item.title}</h2>
                   <p>{item.description}</p>
                   <div className="tag-list">
-                    {item.tags.map((tag) => <Tag key={`${item.title}-${tag}`}>{tag}</Tag>)}
+                    {item.tags.map((tag) => <Tag key={`${item.title}-${tag}`} label={tag} />)}
                   </div>
                 </Card>
               ))}
@@ -88,17 +88,23 @@ export function HouseView({
             <div className="project-grid">
               {projects.map((project, index) => (
                 <Card key={project.name} className="project-card">
-                  <Badge>STAGE {index + 1}</Badge>
+                  <Badge>{t('projects.stage', { number: index + 1 })}</Badge>
                   <h2>{project.name}</h2>
                   <p>{project.description}</p>
                   <div className="tag-list">
                     {project.tech.map((item) => (
-                      <Tag key={item}>{item}</Tag>
+                      <Tag key={item} label={item} />
                     ))}
                   </div>
                   <div className="dual-link-row">
-                    <a href={project.link} target="_blank" rel="noreferrer">LIVE SITE ↗</a>
-                    <a href={project.github} target="_blank" rel="noreferrer">GITHUB ↗</a>
+                    <a href={project.link} target="_blank" rel="noreferrer">
+                      {t('projects.liveSite')} <span aria-hidden="true">↗</span>
+                      <span className="sr-only">: {project.name} ({t('a11y.opensNewTab')})</span>
+                    </a>
+                    <a href={project.github} target="_blank" rel="noreferrer">
+                      {t('projects.github')} <span aria-hidden="true">↗</span>
+                      <span className="sr-only">: {project.name} ({t('a11y.opensNewTab')})</span>
+                    </a>
                   </div>
                 </Card>
               ))}
@@ -114,15 +120,16 @@ export function HouseView({
               <div className="power-up-grid">
                 {highlights.map((highlight) => (
                   <Card key={highlight.title} className="power-card">
-                    <h3>{highlight.title}</h3>
+                    <h2>{highlight.title}</h2>
                     <p>{highlight.description}</p>
                   </Card>
                 ))}
               </div>
+              <h2 className="sr-only">{t('experience.timelineTitle')}</h2>
               <ol className="timeline">
                 {timeline.map((job, index) => (
                   <li key={`${job.company}-${job.period}`} className="timeline-item">
-                    <Badge>LVL {index + 1}</Badge>
+                    <Badge>{t('experience.level', { number: index + 1 })}</Badge>
                     <div className="timeline-period">{job.period}</div>
                     <div className="timeline-card">
                       <h3>{job.role}</h3>
@@ -130,7 +137,7 @@ export function HouseView({
                       <p>{job.description}</p>
                       <ul>
                         {job.achievements.map((achievement) => (
-                          <li key={achievement}>◆ {achievement}</li>
+                          <li key={achievement}><span aria-hidden="true">◆ </span>{achievement}</li>
                         ))}
                       </ul>
                     </div>
@@ -158,8 +165,8 @@ export function HouseView({
                   );
                 })}
               </div>
-              <section aria-label={t('about.skills.title')} aria-describedby="skills-list" tabIndex={0}>
-                <ul id="skills-list" className="tag-cloud">
+              <section aria-label={t('about.skills.title')}>
+                <ul className="tag-cloud">
                   {skills.map((skill) => (
                     <li key={skill}><span className="tag">{skill}</span></li>
                   ))}
@@ -176,21 +183,21 @@ export function HouseView({
                 <dl>
                   <div><dt>{t('contact.email')}</dt><dd><a href="mailto:anayap04@outlook.com">anayap04@outlook.com</a></dd></div>
                   <div><dt>{t('contact.location')}</dt><dd>{t('contact.locationValue')}</dd></div>
-                  <div><dt>GitHub</dt><dd><a href="https://github.com/anayap04" target="_blank" rel="noreferrer">Check my GitHub! <span aria-hidden="true">↗</span><span className="sr-only"> ({t('a11y.opensNewTab')})</span></a></dd></div>
-                  <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/pandrea04/" target="_blank" rel="noreferrer">Let's Connect! <span aria-hidden="true">↗</span><span className="sr-only"> (LinkedIn, {t('a11y.opensNewTab')})</span></a></dd></div>
+                  <div><dt>GitHub</dt><dd><a href="https://github.com/anayap04" target="_blank" rel="noreferrer">{t('contact.githubCta')} <span aria-hidden="true">↗</span><span className="sr-only"> ({t('a11y.opensNewTab')})</span></a></dd></div>
+                  <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/pandrea04/" target="_blank" rel="noreferrer">{t('contact.linkedinCta')} <span aria-hidden="true">↗</span><span className="sr-only"> (LinkedIn, {t('a11y.opensNewTab')})</span></a></dd></div>
                 </dl>
               </address>
             </Card>
-            <a href={`mailto:anayap04@outlook.com?subject=${encodeURIComponent(flow === 'consultancy' ? 'Consultancy inquiry' : 'Hello Paola')}`} className="mail-button">{t('contact.cta')} ✉</a>
+            <a href={`mailto:anayap04@outlook.com?subject=${encodeURIComponent(flow === 'consultancy' ? t('contact.subjectConsultancy') : t('contact.subjectPortfolio'))}`} className="mail-button">{t('contact.cta')} <span aria-hidden="true">✉</span></a>
             <aside className="status-box">{t('contact.availability')}</aside>
           </div>
         )}
 
         <section className="glossary-wrap">
-          <h2>{t('map.heading')}</h2>
+          <h2>{t('glossaryTitle')}</h2>
           <ul className="glossary">
-            {(t('glossary', { returnObjects: true }) as unknown as Array<{ abbr: string; full: string }>).map((term) => (
-              <li key={term.abbr}><strong>{term.abbr}</strong> <span>{term.full}</span></li>
+            {(t('glossary', { returnObjects: true }) as unknown as Array<{ abbr: string; full: string; lang?: string }>).map((term) => (
+              <li key={term.abbr}><strong>{term.abbr}</strong> <span lang={term.lang}>{term.full}</span></li>
             ))}
           </ul>
         </section>

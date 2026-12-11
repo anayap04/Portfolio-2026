@@ -22,7 +22,6 @@ export function HouseNavigation({ activeLocale, flow, houses, visited, currentHo
               <a
                 href={`/${activeLocale}/${flow}/${houseId}`}
                 className="house-link"
-                aria-label={item.title}
                 aria-current={houseId === currentHouse ? 'page' : undefined}
               >
                 <span className="house-roof" style={{ background: item.roofColor }} aria-hidden="true" />

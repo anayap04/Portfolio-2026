@@ -14,6 +14,15 @@ declare module '@anayap10/pika-ui' {
   export const ButtonGroup: React.FC<React.HTMLAttributes<HTMLDivElement>>;
   export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>>;
   export const CardSection: React.FC<React.HTMLAttributes<HTMLDivElement>>;
-  export const Tag: React.FC<React.HTMLAttributes<HTMLSpanElement>>;
+  export const Tag: React.FC<
+    Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {
+      /** Tag renders this prop; children are ignored by the component. */
+      label: React.ReactNode;
+      variant?: PikaVariant | "muted";
+      icon?: React.ReactNode;
+      removable?: boolean;
+      onRemove?: () => void;
+    }
+  >;
   export const Text: React.FC<React.HTMLAttributes<HTMLElement>>;
 }

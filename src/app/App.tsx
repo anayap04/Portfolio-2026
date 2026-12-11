@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import '@fontsource/press-start-2p/latin-400.css';
 import '@fontsource/vt323/latin-400.css';
 import '@fontsource/nunito/latin-400.css';
@@ -12,13 +12,16 @@ import {
   HOUSE_KEY_PREFIX,
   HOUSE_SEQUENCE,
   LOCALE_KEY,
+  MOTION_KEY,
   THEME_KEY,
   type HouseDefinition,
   type HouseKey,
   type Locale,
+  type MotionPreference,
   type Quest,
   isLocale,
   readStoredLocale,
+  readStoredMotion,
   readStoredTheme,
   readVisitedHouses,
 } from './constants/retro-portfolio';
@@ -38,6 +41,7 @@ export default function App() {
     return pathname === '/' ? `/${locale}` : pathname;
   });
   const [theme, setTheme] = useState<'light' | 'dark'>(() => readStoredTheme());
+  const [motionPreference, setMotionPreference] = useState<MotionPreference>(() => readStoredMotion());
   const [announce, setAnnounce] = useState('');
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
@@ -51,10 +55,10 @@ export default function App() {
   const isMap = Boolean(flow) && !houseKey;
   const isHouse = Boolean(flow) && Boolean(houseKey);
 
-  const localeOptions = useMemo<Array<{ code: Locale; label: string; short: string }>>(
+  const localeOptions = useMemo<Array<{ code: Locale; label: string }>>(
     () => [
-      { code: 'en', label: 'English (EN)', short: '◆ EN' },
-      { code: 'es', label: 'Español (ES)', short: '◆ ES' },
+      { code: 'en', label: 'English' },
+      { code: 'es', label: 'Español' },
     ],
     []
   );
@@ -128,6 +132,11 @@ export default function App() {
     window.localStorage.setItem(THEME_KEY, theme);
   }, [theme, activeLocale]);
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.motion = motionPreference;
+    window.localStorage.setItem(MOTION_KEY, motionPreference);
+  }, [motionPreference]);
+
   useEffect(() => {
     if (isTitle && dialogRef.current && typeof dialogRef.current.showModal === 'function') {
       dialogRef.current.showModal();
@@ -148,7 +157,7 @@ export default function App() {
     if (flow || isTitle) {
       const pageTitle = isTitle ? t('start.title') : isMap ? t('map.heading') : t(houseKey ? `houses.${houseKey}.name` : 'map.heading');
       document.title = `${pageTitle} · Paola Anaya`;
-      setAnnounce(`${pageTitle} loaded`);
+      setAnnounce(t('a11y.announcePage', { page: pageTitle }));
     }
   }, [route, flow, houseKey, isMap, isTitle, t]);
 
@@ -177,6 +186,8 @@ export default function App() {
           titleRef={titleRef}
           localeOptions={localeOptions}
           changeLocale={changeLocale}
+          motionPreference={motionPreference}
+          setMotionPreference={setMotionPreference}
           handleQuestSelection={handleQuestSelection}
           t={t}
         />

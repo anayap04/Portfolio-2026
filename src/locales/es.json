@@ -10,7 +10,8 @@
     "experienceSection": "Cronología de experiencia",
     "opensNewTab": "se abre en una pestaña nueva",
     "announceMap": "Mapa cargado",
-    "announceHouse": "Visitaste {{house}}"
+    "announceHouse": "Visitaste {{house}}",
+    "announcePage": "Página cargada: {{page}}"
   },
   "hud": {
     "changeQuest": "CAMBIAR MISIÓN",
@@ -20,12 +21,19 @@
     "langGroup": "Selector de idioma",
     "breadcrumb": "Ruta de navegación",
     "backMap": "◄ MAPA",
-    "youAreHere": "ESTÁS AQUÍ"
+    "youAreHere": "ESTÁS AQUÍ",
+    "role": "Diseñadora de producto • ingeniera front-end"
   },
   "start": {
     "kicker": "PRESIONA INICIAR",
     "title": "SELECCIONA TU MISIÓN",
     "intro": "Elige el mundo que quieres explorar y comienza la aventura.",
+    "motion": {
+      "label": "Preferencia de movimiento",
+      "system": "Según el sistema",
+      "reduce": "Reducir movimiento",
+      "full": "Permitir movimiento"
+    },
     "hint": "TAB PARA MOVERSE · ENTER PARA SELECCIONAR",
     "consultancy": {
       "title": "1P CONSULTORÍA",
@@ -51,7 +59,8 @@
     "class": "CLASE",
     "base": "BASE",
     "level": "NIVEL",
-    "levelValue": "LVL 12"
+    "levelValue": "NIVEL 12",
+    "classValue": "Ingeniera UX/UI"
   },
   "houses": {
     "services": {
@@ -111,8 +120,9 @@
     "languagesItems": ["Español = Nativo", "Inglés = Avanzado"],
     "skillTree": "HABILIDADES"
   },
+  "glossaryTitle": "Glosario",
   "glossary": [
-    { "abbr": "WCAG", "full": "Web Content Accessibility Guidelines" },
+    { "abbr": "WCAG", "full": "Web Content Accessibility Guidelines", "lang": "en" },
     { "abbr": "UX/UI", "full": "Diseño de experiencia e interfaz de usuario" },
     { "abbr": "POC", "full": "Prueba de concepto" },
     { "abbr": "CI/CD", "full": "Integración y entrega continuas" },
@@ -160,10 +170,16 @@
     "availability": "Disponible para oportunidades remotas en todo el mundo",
     "cta": "Enviar mensaje",
     "rights": "Todos los derechos reservados.",
-    "footerText": "© 2026 Paola Anaya. Todos los derechos reservados."
+    "footerText": "© 2026 Paola Anaya. Todos los derechos reservados.",
+    "githubCta": "¡Visita mi GitHub!",
+    "linkedinCta": "¡Conectemos!",
+    "subjectConsultancy": "Consulta de consultoría",
+    "subjectPortfolio": "Hola, Paola"
   },
   "experience": {
     "title": "Experiencia",
+    "timelineTitle": "Trayectoria profesional",
+    "level": "NIVEL {{number}}",
     "timeline": [
       {
         "period": "Feb 2025 - Presente",
@@ -215,6 +231,9 @@
   },
   "projects": {
     "title": "Proyectos Destacados",
+    "stage": "ETAPA {{number}}",
+    "liveSite": "SITIO EN VIVO",
+    "github": "GITHUB",
     "list": [
       {
         "name": "Design System - Pika UI",

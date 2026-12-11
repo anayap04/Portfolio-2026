@@ -10,7 +10,8 @@
     "experienceSection": "Experience timeline",
     "opensNewTab": "opens in a new tab",
     "announceMap": "Map loaded",
-    "announceHouse": "Visited {{house}}"
+    "announceHouse": "Visited {{house}}",
+    "announcePage": "{{page}} loaded"
   },
   "hud": {
     "changeQuest": "CHANGE QUEST",
@@ -20,12 +21,19 @@
     "langGroup": "Language selector",
     "breadcrumb": "Breadcrumb",
     "backMap": "◄ MAP",
-    "youAreHere": "YOU ARE HERE"
+    "youAreHere": "YOU ARE HERE",
+    "role": "Product designer • front-end engineer"
   },
   "start": {
     "kicker": "PRESS START",
     "title": "SELECT YOUR QUEST",
     "intro": "Choose the world you want to explore and begin the adventure.",
+    "motion": {
+      "label": "Motion preference",
+      "system": "Use system setting",
+      "reduce": "Reduce motion",
+      "full": "Allow motion"
+    },
     "hint": "TAB TO MOVE · ENTER TO SELECT",
     "consultancy": {
       "title": "1P CONSULTANCY",
@@ -51,7 +59,8 @@
     "class": "CLASS",
     "base": "BASE",
     "level": "LEVEL",
-    "levelValue": "LVL 12"
+    "levelValue": "LVL 12",
+    "classValue": "UX/UI Engineer"
   },
   "houses": {
     "services": {
@@ -111,6 +120,7 @@
     "languagesItems": ["Spanish = Native", "English = Advanced"],
     "skillTree": "SKILL TREE"
   },
+  "glossaryTitle": "Glossary",
   "glossary": [
     { "abbr": "WCAG", "full": "Web Content Accessibility Guidelines" },
     { "abbr": "ACR", "full": "Accessibility Conformance Report" },
@@ -161,10 +171,16 @@
     "availability": "Open to remote opportunities worldwide",
     "cta": "Send Message",
     "rights": "All rights reserved.",
-    "footerText": "© 2026 Paola Anaya. All rights reserved."
+    "footerText": "© 2026 Paola Anaya. All rights reserved.",
+    "githubCta": "Check my GitHub!",
+    "linkedinCta": "Let's Connect!",
+    "subjectConsultancy": "Consultancy inquiry",
+    "subjectPortfolio": "Hello Paola"
   },
   "experience": {
     "title": "Experience",
+    "timelineTitle": "Career timeline",
+    "level": "LVL {{number}}",
     "timeline": [
       {
         "period": "Feb 2025 - Present",
@@ -216,6 +232,9 @@
   },
   "projects": {
     "title": "Featured Projects",
+    "stage": "STAGE {{number}}",
+    "liveSite": "LIVE SITE",
+    "github": "GITHUB",
     "list": [
       {
         "name": "Design System - Pika UI",
