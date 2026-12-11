@@ -14,7 +14,7 @@ Visit the portfolio: **[anayap.tech](https://anayap.tech)**
 - **Multilingual** — English and Spanish language support
 - **Responsive Design** — Optimized for desktop, tablet, and mobile devices
 - **Performance Optimized** — Gzipped assets, browser caching, and optimized bundle size
-- **Motion Preferences** — Respects `prefers-reduced-motion` system settings
+- **Motion Preferences** — Follow system settings or choose reduced or full motion on the start screen
 - **Keyboard Navigation** — Full keyboard support with skip-to-content link
 - **Automated Deployment** — CI/CD pipeline with GitHub Actions
 
