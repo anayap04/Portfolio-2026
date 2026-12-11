@@ -86,7 +86,7 @@ export function MapView({
       <main id="main-content" tabIndex={-1} className="content-frame">
         <HouseNavigation activeLocale={activeLocale} flow={flow} houses={houses} visited={visited} t={t} />
 
-        <div className="hud-stats" aria-label={t('hud.visited')}>
+        <div className="hud-stats">
           <div className="xp-bar" aria-hidden="true">
             {Array.from({ length: xpMax }, (_, index) => ({ id: `xp-segment-${index + 1}`, position: index })).map((segment) => (
               <span key={segment.id} className={segment.position < xpCount ? 'xp-segment filled' : 'xp-segment'} />
