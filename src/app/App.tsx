@@ -83,7 +83,7 @@ export default function App() {
   const changeLocale = (nextLocale: Locale) => {
     setLocale(nextLocale);
     window.localStorage.setItem(LOCALE_KEY, nextLocale);
-    i18n.changeLanguage(nextLocale);
+    void i18n.changeLanguage(nextLocale);
 
     const tail = route.split('/').slice(2).join('/');
     const targetPath = tail ? `/${nextLocale}/${tail}` : `/${nextLocale}`;
@@ -117,10 +117,9 @@ export default function App() {
       setLocale(nextLocaleFromRoute);
     }
 
-    const base = nextLocation.split('/').filter(Boolean);
-    const routeLocale = base[0];
+    const routeLocale = nextLocation.split('/').find(Boolean);
     if (routeLocale && isLocale(routeLocale) && routeLocale !== i18n.language) {
-      i18n.changeLanguage(routeLocale);
+      void i18n.changeLanguage(routeLocale);
     }
   }, [route, locale, i18n]);
 
@@ -155,7 +154,14 @@ export default function App() {
       h1Ref.current.focus();
     }
     if (flow || isTitle) {
-      const pageTitle = isTitle ? t('start.title') : isMap ? t('map.heading') : t(houseKey ? `houses.${houseKey}.name` : 'map.heading');
+      let pageTitle: string;
+      if (isTitle) {
+        pageTitle = t('start.title');
+      } else if (isMap || !houseKey) {
+        pageTitle = t('map.heading');
+      } else {
+        pageTitle = t(`houses.${houseKey}.name`);
+      }
       document.title = `${pageTitle} · Paola Anaya`;
       setAnnounce(t('a11y.announcePage', { page: pageTitle }));
     }
@@ -194,8 +200,8 @@ export default function App() {
       )}
 
       {!isTitle && (
-        <Suspense fallback={<main id="main-content" tabIndex={-1} className="screen-loading"><div role="status">{t('a11y.loading')}</div></main>}>
-          {isMap ? (
+        <Suspense fallback={<main id="main-content" tabIndex={-1} className="screen-loading"><output>{t('a11y.loading')}</output></main>}>
+          {isMap && (
             <MapView
               activeLocale={activeLocale}
               flow={flow as Quest}
@@ -214,7 +220,8 @@ export default function App() {
               introText={introText}
               t={t}
             />
-          ) : isHouse ? (
+          )}
+          {isHouse && (
             <HouseView
               activeLocale={activeLocale}
               flow={flow as Quest}
@@ -228,7 +235,7 @@ export default function App() {
               h1Ref={h1Ref}
               t={t}
             />
-          ) : null}
+          )}
         </Suspense>
       )}
     </>
