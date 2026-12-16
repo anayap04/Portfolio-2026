@@ -4,13 +4,132 @@
     "loading": "Cargando portafolio…",
     "scrollDown": "Desplázate hacia abajo para ver más",
     "switchToEs": "Cambiar a Español",
-    "switchToEn": "Switch to English",
+    "switchToEn": "Cambiar a inglés",
     "heroSection": "Sección principal",
     "projectsSection": "Proyectos",
-    "experienceSection": "Cronología de experiencia"
+    "experienceSection": "Cronología de experiencia",
+    "opensNewTab": "se abre en una pestaña nueva",
+    "announceMap": "Mapa cargado",
+    "announceHouse": "Visitaste {{house}}",
+    "announcePage": "Página cargada: {{page}}"
   },
+  "hud": {
+    "changeQuest": "CAMBIAR MISIÓN",
+    "night": "NOCHE",
+    "visited": "VISITADAS",
+    "menu": "MENÚ",
+    "langGroup": "Selector de idioma",
+    "breadcrumb": "Ruta de navegación",
+    "backMap": "◄ MAPA",
+    "youAreHere": "ESTÁS AQUÍ",
+    "role": "Diseñadora de producto • ingeniera front-end"
+  },
+  "start": {
+    "kicker": "PRESIONA INICIAR",
+    "title": "SELECCIONA TU MISIÓN",
+    "intro": "Elige el mundo que quieres explorar y comienza la aventura.",
+    "motion": {
+      "label": "Preferencia de movimiento",
+      "system": "Según el sistema",
+      "reduce": "Reducir movimiento",
+      "full": "Permitir movimiento"
+    },
+    "hint": "TAB PARA MOVERSE · ENTER PARA SELECCIONAR",
+    "consultancy": {
+      "title": "1P CONSULTORÍA",
+      "description": "Accesibilidad, sistemas de diseño y desarrollo front-end."
+    },
+    "portfolio": {
+      "title": "2P PORTAFOLIO",
+      "description": "Proyectos, trayectoria y credenciales."
+    }
+  },
+  "map": {
+    "worldConsultancy": "MUNDO 1-1",
+    "worldPortfolio": "MUNDO 1-2",
+    "titleConsultancy": "CIUDAD CONSULTORÍA",
+    "titlePortfolio": "PUEBLO PORTAFOLIO",
+    "intro": "Elige una casa para continuar tu aventura.",
+    "heading": "MAPA DEL MUNDO",
+    "visitedBadge": "VISITADA ✓",
+    "hint": "Elige un lugar para empezar."
+  },
+  "player": {
+    "label": "JUGADOR 1",
+    "class": "CLASE",
+    "base": "BASE",
+    "level": "NIVEL",
+    "levelValue": "NIVEL 12",
+    "classValue": "Ingeniera UX/UI"
+  },
+  "houses": {
+    "services": {
+      "name": "Servicios",
+      "hint": "Estrategia + UX",
+      "intro": "Auditorías de accesibilidad, sistemas de diseño y ingeniería de interfaces para equipos que necesitan impulso."
+    },
+    "projects": {
+      "name": "Proyectos",
+      "hint": "Construcciones + logros",
+      "intro": "Un vistazo a productos lanzados, patrones y sistemas construidos con calidad."
+    },
+    "experience": {
+      "name": "Historia laboral",
+      "hint": "Trayectoria",
+      "intro": "Una línea de tiempo del trabajo, liderazgo y resultados de producto detrás del portafolio."
+    },
+    "certifications": {
+      "name": "Certificaciones",
+      "hint": "Habilidades + prueba",
+      "intro": "Educación, credenciales y fortalezas de idiomas que apoyan el trabajo."
+    },
+    "contact": {
+      "name": "Contacto",
+      "hint": "Saluda",
+      "intro": "Listo para hablar de un producto, un sistema o una oportunidad de mejora medible."
+    }
+  },
+  "services": {
+    "items": [
+      {
+        "title": "Auditorías de accesibilidad",
+        "description": "Revisión manual y automatizada de tu producto contra WCAG 2.2 (AA/AAA), con una lista priorizada de correcciones para tu equipo.",
+        "tags": ["Reporte de auditoría", "Pruebas con lector de pantalla", "Plan de remediación"]
+      },
+      {
+        "title": "Sistemas de diseño",
+        "description": "Bibliotecas de componentes, tokens de diseño y documentación de Storybook para mantener design y código alineados — construidos con diseño atómico.",
+        "tags": ["Componentes", "Tokens", "Storybook"]
+      },
+      {
+        "title": "Desarrollo front-end",
+        "description": "Aplicaciones React, Next.js y TypeScript, mobile-first y responsivas, entregadas con velocidad asistida por IA y probadas con Jest, Cypress y Playwright.",
+        "tags": ["React", "Next.js", "TypeScript"]
+      }
+    ],
+    "steps": ["Llamada inicial", "Propuesta", "Entrega"],
+    "rate": "RATES: [YOUR RATE]",
+    "cta": "AGENDAR UNA LLAMADA"
+  },
+  "certifications": {
+    "studies": "Estudios",
+    "studiesItems": ["Ingeniería Electrónica / Universidad del Norte · 2017", "Co-creación e Innovación en TIC / Universidad del Norte · 2015", "Customer Experience Design Management / Universidad del Norte · 2020" ] ,
+    "certifications": "Certificaciones",
+    "certificationsItems": ["Web Accessibility Specialist / IAAP · En Proceso"],
+    "languages": "Idiomas",
+    "languagesItems": ["Español = Nativo", "Inglés = Avanzado"],
+    "skillTree": "HABILIDADES"
+  },
+  "glossaryTitle": "Glosario",
+  "glossary": [
+    { "abbr": "WCAG", "full": "Web Content Accessibility Guidelines", "lang": "en" },
+    { "abbr": "UX/UI", "full": "Diseño de experiencia e interfaz de usuario" },
+    { "abbr": "POC", "full": "Prueba de concepto" },
+    { "abbr": "CI/CD", "full": "Integración y entrega continuas" },
+    { "abbr": "LLM", "full": "Modelo de lenguaje grande" }
+  ],
   "about": {
-    "title": "Sobre Mí",
+    "title": "Sobre mí",
     "bio": "Con más de 9 años de experiencia en desarrollo frontend, me especializo en crear aplicaciones web escalables, accesibles y de alto rendimiento. Tengo experiencia en desarrollo mobile-first, diseño responsivo y estándares de accesibilidad web. Colaboro con diseñadores y desarrolladores back-end para entregar productos de alta calidad, siempre prestando gran atención al detalle.",
     "highlights": {
       "experience": {
@@ -18,12 +137,12 @@
         "description": "Construyendo aplicaciones listas para producción"
       },
       "wcag": {
-        "title": "Experta WCAG 2.2",
+        "title": "Experta WCAG 2.2/2.1",
         "description": "Comprometida con la accesibilidad web"
       },
       "work": {
-        "title": "Remoto",
-        "description": "Modalidades de trabajo flexibles"
+        "title": "Velocidad impulsada por IA",
+        "description": "Aprovechando LLM modernos para prototipar, construir y probar aplicaciones TypeScript/React robustas con alta velocidad de entrega"
       }
     },
     "skills": {
@@ -31,8 +150,9 @@
       "items": [
         "React & Next.js",
         "TypeScript",
-        "Vue.js",
-        "Tailwind CSS",
+        "JavaScript (ES6+)",
+        "Storybook",
+        "WCAG 2.1/2.2",
         "Node.js",
         "GraphQL",
         "Testing (Jest, Cypress)",
@@ -46,25 +166,31 @@
     "email": "Correo",
     "emailAddress": "anayap04@outlook.com",
     "location": "Ubicación",
-    "locationValue": "CDMX, México",
+    "locationValue": "Ciudad de México, México",
     "availability": "Disponible para oportunidades remotas en todo el mundo",
-    "cta": "Enviar Mensaje",
+    "cta": "Enviar mensaje",
     "rights": "Todos los derechos reservados.",
-    "footerText": "© 2026 Paola Anaya. Todos los derechos reservados."
+    "footerText": "© 2026 Paola Anaya. Todos los derechos reservados.",
+    "githubCta": "¡Visita mi GitHub!",
+    "linkedinCta": "¡Conectemos!",
+    "subjectConsultancy": "Consulta de consultoría",
+    "subjectPortfolio": "Hola, Paola"
   },
   "experience": {
     "title": "Experiencia",
+    "timelineTitle": "Trayectoria profesional",
+    "level": "NIVEL {{number}}",
     "timeline": [
       {
         "period": "Feb 2025 - Presente",
         "role": "Senior UX/UI Engineer",
         "company": "Thomson Reuters Mexico",
         "location": "Ciudad de México, México",
-        "description": "Liderando un equipo de 5 desarrolladores en la construcción de una plataforma de comercio electrónico de próxima generación. Implementé arquitectura de micro-frontends, resultando en cargas de página 40% más rápidas.",
+        "description": "Colaboré con equipos globales de Producto y Ingeniería para escalar el sistema de diseño empresarial y los tokens de diseño, impulsando POCs innovadores para evolucionar la arquitectura de componentes y la consistencia de UX.",
         "achievements": [
-          "Trabajé con equipos multidisciplinarios, incluyendo diseñadores, product managers e ingenieros, para entregar productos de alta calidad.",
-          "Contribuí y trabajé con sistemas de diseño, design tokens y principios de diseño atómico.",
-          "Desarrollé experiencias de usuario intuitivas y agradables para software, apps móviles y sitios web"
+          "Trabajé con equipos multifuncionales, incluidos diseñadores, gerentes de producto e ingenieros, para entregar productos de alta calidad.",
+          "Trabajé con sistemas de diseño, tokens de diseño y principios de diseño atómico.",
+          "Desarrollé experiencias de usuario intuitivas y agradables para software, aplicaciones móviles y sitios web."
         ]
       },
       {
@@ -72,35 +198,23 @@
         "role": "Senior Software Engineer",
         "company": "Unosquare",
         "location": "Remoto",
-        "description": "Desarrollé y mantuve múltiples aplicaciones orientadas al cliente usando React y Vue.js. Colaboré con diseñadores UX para implementar interfaces pixel-perfect.",
+        "description": "Desarrollé y mantuve múltiples aplicaciones orientadas al cliente usando React y Next.js. Colaboré con diseñadores UX para implementar interfaces pixel-perfect.",
         "achievements": [
           "Colaboré con diseñadores UX/UI en la implementación de un sistema de diseño que aseguró inclusividad (lineamientos WCAG) y usabilidad para todos los usuarios.",
           "Participé en revisiones de código y estuve activamente involucrada en proyectos desde el inicio, cubriendo todo el ciclo de desarrollo, incluyendo procesos CI/CD.",
-          "Asumí el rol de líder de equipo"
+          "Asumí el rol de líder de equipo."
         ]
       },
       {
         "period": "Abr 2017 - Abr 2021",
-        "role": "Programadora Móvil",
+        "role": "Software Engineer/Software Engineer II",
         "company": "Walmart International",
         "location": "Ciudad de México, México",
         "description": "Construí aplicaciones web responsivas y contribuí al desarrollo de un sistema de diseño interno. Adquirí experiencia en frameworks JavaScript modernos.",
         "achievements": [
-          "Gestioné y mantuve aplicaciones existentes mientras entregaba nuevas soluciones para los mercados internacionales, siempre usando mejores prácticas de código",
-          "Implementé pruebas unitarias y de integración para servicios web e interfaz de usuario",
-          "Modifiqué código legado para corregir errores, adaptarlo a nuevo hardware y mejorar el rendimiento"
-        ]
-      },
-      {
-        "period": "2016",
-        "role": "Practicante de TI",
-        "company": "PSAV",
-        "location": "Ciudad de México, México",
-        "description": "Construí aplicaciones web responsivas y contribuí al desarrollo de un sistema de diseño interno. Adquirí experiencia en frameworks JavaScript modernos.",
-        "achievements": [
-          "Colaboré efectivamente con equipos multidisciplinarios para producir productos digitales que mejoraron la experiencia del cliente",
-          "Aprendí y apliqué mejores prácticas en desarrollo web",
-          "Creé aplicaciones innovadoras y fáciles de usar para plataformas móviles y web"
+          "Ingenié y mantuve aplicaciones internacionales para más de 10,000 usuarios activos diarios (DAU) con un uptime de 99.9%.",
+          "Promovida a Analista en 3 años; co-dirigí análisis de requisitos de negocio (BA) y alcance técnico con stakeholders internacionales.",
+          "Modifiqué código legado para corregir errores, adaptarlo a nuevo hardware y mejorar el rendimiento."
         ]
       }
     ]
@@ -117,6 +231,9 @@
   },
   "projects": {
     "title": "Proyectos Destacados",
+    "stage": "ETAPA {{number}}",
+    "liveSite": "SITIO EN VIVO",
+    "github": "GITHUB",
     "list": [
       {
         "name": "Design System - Pika UI",

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Paola Anaya — portfolio, consultancy, and front-end engineering work." />
+    <title>Paola Anaya</title>
+    <style>
+      #startup-screen {
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: #241026;
+        color: #faf3e3;
+        font-family: monospace;
+      }
+      #startup-screen p { margin: 0.5rem; }
+      body { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main id="startup-screen">
+        <p>Paola Anaya</p>
+        <p><output>Loading portfolio… <span lang="es">Cargando portafolio…</span></output></p>
+        <noscript><p>JavaScript is required. <span lang="es">Se requiere JavaScript.</span></p></noscript>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

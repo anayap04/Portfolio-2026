@@ -7,8 +7,128 @@
     "switchToEn": "Switch to English",
     "heroSection": "Hero section",
     "projectsSection": "Projects",
-    "experienceSection": "Experience timeline"
+    "experienceSection": "Experience timeline",
+    "opensNewTab": "opens in a new tab",
+    "announceMap": "Map loaded",
+    "announceHouse": "Visited {{house}}",
+    "announcePage": "{{page}} loaded"
   },
+  "hud": {
+    "changeQuest": "CHANGE QUEST",
+    "night": "NIGHT",
+    "visited": "VISITED",
+    "menu": "MENU",
+    "langGroup": "Language selector",
+    "breadcrumb": "Breadcrumb",
+    "backMap": "◄ MAP",
+    "youAreHere": "YOU ARE HERE",
+    "role": "Product designer • front-end engineer"
+  },
+  "start": {
+    "kicker": "PRESS START",
+    "title": "SELECT YOUR QUEST",
+    "intro": "Choose the world you want to explore and begin the adventure.",
+    "motion": {
+      "label": "Motion preference",
+      "system": "Use system setting",
+      "reduce": "Reduce motion",
+      "full": "Allow motion"
+    },
+    "hint": "TAB TO MOVE · ENTER TO SELECT",
+    "consultancy": {
+      "title": "1P CONSULTANCY",
+      "description": "Accessibility, design systems, front-end builds."
+    },
+    "portfolio": {
+      "title": "2P PORTFOLIO",
+      "description": "Projects, career history, and credentials."
+    }
+  },
+  "map": {
+    "worldConsultancy": "WORLD 1-1",
+    "worldPortfolio": "WORLD 1-2",
+    "titleConsultancy": "CONSULTANCY CITY",
+    "titlePortfolio": "PORTFOLIO TOWN",
+    "intro": "Pick a house to continue your quest.",
+    "heading": "WORLD MAP",
+    "visitedBadge": "VISITED ✓",
+    "hint": "Choose a place to begin."
+  },
+  "player": {
+    "label": "PLAYER 1",
+    "class": "CLASS",
+    "base": "BASE",
+    "level": "LEVEL",
+    "levelValue": "LVL 12",
+    "classValue": "UX/UI Engineer"
+  },
+  "houses": {
+    "services": {
+      "name": "Services",
+      "hint": "Strategy + UX",
+      "intro": "Accessibility reviews, design systems and UI engineering for teams that need momentum."
+    },
+    "projects": {
+      "name": "Projects",
+      "hint": "Builds + wins",
+      "intro": "A look at shipped products, patterns and systems built with quality in mind."
+    },
+    "experience": {
+      "name": "Job History",
+      "hint": "Career path",
+      "intro": "A timeline of the work, leadership and product outcomes behind the portfolio."
+    },
+    "certifications": {
+      "name": "Certifications",
+      "hint": "Skills + proof",
+      "intro": "Education, credentials and working language strengths that support the craft."
+    },
+    "contact": {
+      "name": "Contact",
+      "hint": "Say hello",
+      "intro": "Ready to talk about a product, a system or a measurable improvement opportunity."
+    }
+  },
+  "services": {
+    "items": [
+      {
+        "title": "Accessibility audits",
+        "description": "Manual and automated review of your product against WCAG 2.2 (AA/AAA), with a prioritized fix list your team can act on.",
+        "tags": ["Audit report", "Screen reader testing", "Remediation plan"]
+      },
+      {
+        "title": "Design systems",
+        "description": "Component libraries, design tokens and Storybook docs that keep design and code in sync — built on atomic design.",
+        "tags": ["Components", "Design tokens", "Storybook"]
+      },
+      {
+        "title": "Front-end builds",
+        "description": "React, Next.js and TypeScript apps, mobile-first and responsive, delivered with AI-assisted velocity and tested with Jest, Cypress and Playwright.",
+        "tags": ["React", "Next.js", "TypeScript"]
+      }
+    ],
+    "steps": ["Intro call", "Proposal", "Delivery"],
+    "rate": "RATES: [YOUR RATE]",
+    "cta": "BOOK A CALL"
+  },
+  "certifications": {
+    "studies": "Studies",
+    "studiesItems": ["Bsc. Electronic Engineering / Universidad del Norte · 2017", "Co-creation and Innovation in ICT/ Universidad del Norte · 2015", "Customer Experience Design Management / Universidad del Norte · 2020" ] ,
+    "certifications": "Certifications",
+    "certificationsItems": ["Web Accessibility Specialist / IAAP · Ongoing"],
+    "languages": "Languages",
+    "languagesItems": ["Spanish = Native", "English = Advanced"],
+    "skillTree": "SKILL TREE"
+  },
+  "glossaryTitle": "Glossary",
+  "glossary": [
+    { "abbr": "WCAG", "full": "Web Content Accessibility Guidelines" },
+    { "abbr": "ACR", "full": "Accessibility Conformance Report" },
+    { "abbr": "UX/UI", "full": "User Experience and User Interface design" },
+    { "abbr": "POC", "full": "Proof of concept" },
+    { "abbr": "CI/CD", "full": "Continuous integration and delivery" },
+    { "abbr": "LLM", "full": "Large language model" }
+  ],
   "about": {
     "title": "About Me",
     "bio": "8+ years of experience in Front-End Development. I have a knack for solving complex challenges and finding novel solutions. I have expertise in mobile-first development, responsive design, and web accessibility standards. I completed projects in the past while collaborating with designers and back-end developers. I am dedicated to doing a good job at all times and I pay great attention to detail.",
@@ -22,7 +142,7 @@
         "description": "Committed to web accessibility"
       },
       "work": {
-        "title": "AI-Powered Velocity:",
+        "title": "AI-Powered Velocity",
         "description": "Leveraging modern LLMs to rapidly prototype, build, and test robust TypeScript/React applications with high delivery speed"
       }
     },
@@ -51,21 +171,27 @@
     "availability": "Open to remote opportunities worldwide",
     "cta": "Send Message",
     "rights": "All rights reserved.",
-    "footerText": "© 2026 Paola Anaya. All rights reserved."
+    "footerText": "© 2026 Paola Anaya. All rights reserved.",
+    "githubCta": "Check my GitHub!",
+    "linkedinCta": "Let's Connect!",
+    "subjectConsultancy": "Consultancy inquiry",
+    "subjectPortfolio": "Hello Paola"
   },
   "experience": {
     "title": "Experience",
+    "timelineTitle": "Career timeline",
+    "level": "LVL {{number}}",
     "timeline": [
       {
         "period": "Feb 2025 - Present",
         "role": "Senior UX/UI Engineer",
         "company": "Thomson Reuters Mexico",
         "location": "Mexico City, Mexico",
-        "description": "Partnered across global Product & Engineering teams to scale the enterprise design system and design tokens, driving innovative POCs to evolve component architecture and UX consistency",
+        "description": "Partnered across global Product & Engineering teams to scale the enterprise design system and design tokens, driving innovative POCs to evolve component architecture and UX consistency.",
         "achievements": [
           "Worked with cross-functional teams, including designers, product managers, and engineers, to deliver high-quality products.",
-          "Contributed to and work with design systems, design tokens, and atomic design principles.",
-          "Developed intuitive and enjoyable user experiences for software, mobile apps, and websites"
+          "Worked with design systems, design tokens, and atomic design principles.",
+          "Developed intuitive and enjoyable user experiences for software, mobile apps, and websites."
         ]
       },
       {
@@ -77,7 +203,7 @@
         "achievements": [
           "Collaborated with UX/UI designers on the implementation of a design system that ensured inclusiveness (WCAG guidelines) and usability for all users.",
           "Participated in code reviews and was actively involved in projects from the beginning, covering the whole development lifecycle, including CI/CD processes.",
-          "Assumed the role of team lead"
+          "Assumed the role of team lead."
         ]
       },
       {
@@ -87,11 +213,10 @@
         "location": "Mexico City, Mexico",
         "description": "Built responsive web applications and contributed to the development of an internal design system. Gained expertise in modern JavaScript frameworks.",
         "achievements": [
-          "Engineered and maintained international mobile apps serving 10,000+ daily active users (DAU) with 99.9% uptime. ",
-          "Promoted to Analyst in 3 years; co-led business requirements analysis (BA) and technical scoping with international stakeholders",
-          "Modified legacy code to correct errors, adapt to new hardware and improve performance"
+          "Engineered and maintained international mobile apps serving 10,000+ daily active users (DAU) with 99.9% uptime.",
+          "Promoted to Analyst in 3 years; co-led business requirements analysis (BA) and technical scoping with international stakeholders.",
+          "Modified legacy code to correct errors, adapt to new hardware and improve performance."
         ]
-    
       }
     ]
   },
@@ -107,6 +232,9 @@
   },
   "projects": {
     "title": "Featured Projects",
+    "stage": "STAGE {{number}}",
+    "liveSite": "LIVE SITE",
+    "github": "GITHUB",
     "list": [
       {
         "name": "Design System - Pika UI",
